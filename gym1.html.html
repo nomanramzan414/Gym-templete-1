@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EliteFit Gym — Transform Your Body in 90 Days</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --gold:#F5A623;
+    --gold-dark:#C8841A;
+    --bg:#0A0A0A;
+    --bg2:#111111;
+    --bg3:#1A1A1A;
+    --text:#FFFFFF;
+    --text2:#AAAAAA;
+    --red:#E53E3E;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:#0A0A0Aee;border-bottom:1px solid #222;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-size:22px;font-weight:700;color:var(--gold);letter-spacing:1px}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-cta{background:var(--gold);color:#000;padding:9px 20px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:700;transition:background .2s}
+  .nav-cta:hover{background:var(--gold-dark)}
+
+  /* HERO */
+  .hero{min-height:90vh;display:flex;align-items:center;padding:60px 5vw;background:var(--bg);position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;right:0;top:0;width:50%;height:100%;background:linear-gradient(135deg,#1a1000 0%,#2d1a00 100%);clip-path:polygon(15% 0,100% 0,100% 100%,0% 100%)}
+  .hero-left{flex:1;z-index:2;max-width:580px}
+  .hero-badge{display:inline-block;background:#F5A62322;border:1px solid var(--gold);color:var(--gold);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+  .hero h1{font-size:clamp(36px,6vw,68px);font-weight:900;line-height:1.1;margin-bottom:20px;letter-spacing:-1px}
+  .hero h1 span{color:var(--gold)}
+  .hero p{font-size:18px;color:var(--text2);margin-bottom:36px;max-width:480px}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn-primary{background:var(--gold);color:#000;padding:14px 28px;border-radius:8px;font-size:16px;font-weight:700;text-decoration:none;border:none;cursor:pointer;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:8px}
+  .btn-primary:hover{background:var(--gold-dark);transform:translateY(-1px)}
+  .btn-outline{background:transparent;color:var(--text);padding:14px 28px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;border:2px solid #333;cursor:pointer;transition:border-color .2s,transform .15s;display:inline-flex;align-items:center;gap:8px}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+  .hero-right{flex:1;z-index:2;display:flex;justify-content:flex-end;align-items:center}
+  .hero-img{width:100%;max-width:480px;height:420px;background:#1a1a1a;border-radius:16px;border:2px solid #222;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#444}
+  .hero-img svg{width:80px;height:80px;opacity:.4}
+  .hero-stats{display:flex;gap:32px;margin-top:40px}
+  .hero-stat .num{font-size:28px;font-weight:900;color:var(--gold)}
+  .hero-stat .lbl{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
+
+  /* SECTION COMMONS */
+  section{padding:80px 5vw}
+  .section-label{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .section-title{font-size:clamp(28px,4vw,42px);font-weight:900;margin-bottom:12px;letter-spacing:-0.5px}
+  .section-sub{font-size:17px;color:var(--text2);max-width:560px;margin-bottom:48px}
+  .center{text-align:center}
+  .center .section-sub{margin-left:auto;margin-right:auto}
+
+  /* BENEFITS */
+  .benefits-bg{background:var(--bg2)}
+  .benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+  .benefit-card{background:var(--bg3);border:1px solid #222;border-radius:12px;padding:28px 24px;transition:border-color .2s,transform .2s}
+  .benefit-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .benefit-icon{width:52px;height:52px;background:#F5A62318;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .benefit-icon svg{width:26px;height:26px;fill:var(--gold)}
+  .benefit-card h3{font-size:17px;font-weight:700;margin-bottom:8px}
+  .benefit-card p{font-size:14px;color:var(--text2);line-height:1.6}
+
+  /* PLANS */
+  .plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:8px}
+  .plan-card{background:var(--bg3);border:1px solid #222;border-radius:16px;padding:36px 28px;display:flex;flex-direction:column;transition:transform .2s}
+  .plan-card:hover{transform:translateY(-4px)}
+  .plan-card.featured{border:2px solid var(--gold);background:#1a1200}
+  .popular-badge{background:var(--gold);color:#000;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:16px}
+  .plan-name{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+  .plan-price{font-size:48px;font-weight:900;color:var(--gold);line-height:1;margin-bottom:4px}
+  .plan-price span{font-size:18px;font-weight:400;color:var(--text2)}
+  .plan-desc{font-size:14px;color:var(--text2);margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid #222}
+  .plan-features{list-style:none;flex:1;margin-bottom:28px}
+  .plan-features li{font-size:14px;color:var(--text2);padding:7px 0;border-bottom:1px solid #1a1a1a;display:flex;align-items:center;gap:10px}
+  .plan-features li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+  .plan-features li.included{color:var(--text)}
+  .btn-plan{background:var(--gold);color:#000;padding:13px;border-radius:8px;font-size:15px;font-weight:700;border:none;cursor:pointer;width:100%;transition:background .2s,transform .15s}
+  .btn-plan:hover{background:var(--gold-dark);transform:translateY(-1px)}
+  .btn-plan-outline{background:transparent;color:var(--text);padding:13px;border-radius:8px;font-size:15px;font-weight:600;border:2px solid #333;cursor:pointer;width:100%;transition:border-color .2s}
+  .btn-plan-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* TRIAL FORM */
+  .trial-bg{background:var(--bg2)}
+  .trial-wrap{max-width:620px;margin:0 auto;background:var(--bg3);border:1px solid #222;border-radius:20px;padding:48px 40px}
+  .trial-form{display:flex;flex-direction:column;gap:16px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .trial-form input,.trial-form select{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:8px;color:var(--text);padding:13px 16px;font-size:15px;width:100%;outline:none;transition:border-color .2s;font-family:inherit}
+  .trial-form input:focus,.trial-form select:focus{border-color:var(--gold)}
+  .trial-form select option{background:#111}
+  .trial-form input::placeholder{color:#555}
+  .btn-submit{background:var(--red);color:#fff;padding:15px;border-radius:8px;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:background .2s,transform .15s;letter-spacing:.5px}
+  .btn-submit:hover{background:#c53030;transform:translateY(-1px)}
+  .form-note{font-size:12px;color:var(--text2);text-align:center}
+
+  /* SCHEDULE */
+  .schedule-wrap{overflow-x:auto}
+  .schedule-table{width:100%;border-collapse:collapse;min-width:600px}
+  .schedule-table th{background:#1a1200;color:var(--gold);padding:14px 16px;text-align:left;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-bottom:2px solid var(--gold)}
+  .schedule-table td{padding:13px 16px;font-size:14px;color:var(--text2);border-bottom:1px solid #1a1a1a;transition:background .15s}
+  .schedule-table tr:hover td{background:#111;color:var(--text)}
+  .class-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.5px}
+  .badge-cardio{background:#E53E3E22;color:#fc8181;border:1px solid #E53E3E44}
+  .badge-strength{background:#F5A62322;color:var(--gold);border:1px solid #F5A62344}
+  .badge-yoga{background:#48BB7822;color:#68d391;border:1px solid #48BB7844}
+  .badge-hiit{background:#9F7AEA22;color:#b794f4;border:1px solid #9F7AEA44}
+
+  /* TRAINERS */
+  .trainers-bg{background:var(--bg2)}
+  .trainers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+  .trainer-card{background:var(--bg3);border:1px solid #222;border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s}
+  .trainer-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .trainer-img{height:200px;background:#1a1200;display:flex;align-items:center;justify-content:center}
+  .trainer-avatar{width:90px;height:90px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#000}
+  .trainer-info{padding:20px}
+  .trainer-name{font-size:18px;font-weight:700;margin-bottom:4px}
+  .trainer-role{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:10px}
+  .trainer-bio{font-size:13px;color:var(--text2);line-height:1.6}
+  .trainer-exp{display:flex;gap:16px;margin-top:14px}
+  .exp-stat .en{font-size:20px;font-weight:800;color:var(--gold)}
+  .exp-stat .el{font-size:11px;color:var(--text2)}
+
+  /* RESULTS */
+  .results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+  .result-card{background:var(--bg3);border:1px solid #222;border-radius:12px;padding:28px;text-align:center;transition:border-color .2s}
+  .result-card:hover{border-color:var(--gold)}
+  .result-num{font-size:52px;font-weight:900;color:var(--gold);line-height:1}
+  .result-unit{font-size:22px;color:var(--text2);font-weight:400}
+  .result-label{font-size:15px;color:var(--text2);margin-top:8px}
+  .transform-boxes{display:flex;gap:16px;margin-top:48px;flex-wrap:wrap}
+  .transform-box{flex:1;min-width:200px;background:var(--bg3);border:1px solid #222;border-radius:12px;padding:20px 24px}
+  .transform-box .name{font-size:14px;font-weight:700;margin-bottom:4px}
+  .transform-box .detail{font-size:13px;color:var(--text2)}
+  .transform-box .result{font-size:15px;color:var(--gold);font-weight:700;margin-top:10px}
+  .arrow-label{font-size:11px;color:#555;text-align:center;padding:20px 0;writing-mode:vertical-lr;transform:rotate(180deg)}
+
+  /* TESTIMONIALS */
+  .testimonials-bg{background:var(--bg2)}
+  .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .testi-card{background:var(--bg3);border:1px solid #222;border-radius:16px;padding:28px;transition:border-color .2s}
+  .testi-card:hover{border-color:var(--gold)}
+  .stars{color:var(--gold);font-size:16px;margin-bottom:14px;letter-spacing:2px}
+  .testi-text{font-size:15px;color:var(--text2);line-height:1.7;margin-bottom:20px;font-style:italic}
+  .testi-author{display:flex;align-items:center;gap:12px}
+  .testi-av{width:42px;height:42px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#000;flex-shrink:0}
+  .testi-name{font-size:14px;font-weight:700}
+  .testi-role{font-size:12px;color:var(--text2)}
+
+  /* LOCATION */
+  .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .map-wrap{background:var(--bg3);border:1px solid #222;border-radius:16px;overflow:hidden;height:340px}
+  .map-wrap iframe{width:100%;height:100%;border:none;filter:grayscale(80%) invert(90%) contrast(90%)}
+  .location-info{display:flex;flex-direction:column;gap:24px}
+  .contact-item{display:flex;align-items:flex-start;gap:16px}
+  .contact-icon{width:44px;height:44px;background:#F5A62318;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .contact-icon svg{width:22px;height:22px;fill:var(--gold)}
+  .contact-label{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+  .contact-value{font-size:15px;font-weight:600}
+  .hours-table{width:100%;font-size:14px;border-collapse:collapse}
+  .hours-table td{padding:6px 0;color:var(--text2)}
+  .hours-table td:last-child{text-align:right;color:var(--text)}
+
+  /* FINAL CTA */
+  .cta-section{background:#1a1200;text-align:center;padding:100px 5vw;border-top:1px solid #2a1a00;border-bottom:1px solid #2a1a00}
+  .cta-section h2{font-size:clamp(32px,5vw,54px);font-weight:900;margin-bottom:16px}
+  .cta-section p{font-size:18px;color:var(--text2);margin-bottom:40px}
+  .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* FOOTER */
+  footer{background:#050505;padding:60px 5vw 30px;border-top:1px solid #111}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+  .footer-brand .logo{display:block;margin-bottom:12px}
+  .footer-brand p{font-size:14px;color:var(--text2);line-height:1.7;max-width:280px}
+  .footer-col h4{font-size:13px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.8px;margin-bottom:16px}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .footer-col ul li a{font-size:14px;color:var(--text2);text-decoration:none;transition:color .2s}
+  .footer-col ul li a:hover{color:var(--gold)}
+  .social-links{display:flex;gap:12px;margin-top:16px}
+  .social-btn{width:38px;height:38px;border-radius:8px;border:1px solid #222;display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s;cursor:pointer;background:transparent;text-decoration:none}
+  .social-btn:hover{border-color:var(--gold);background:#F5A62312}
+  .social-btn svg{width:18px;height:18px;fill:var(--text2)}
+  .social-btn:hover svg{fill:var(--gold)}
+  .footer-bottom{border-top:1px solid #111;padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
+  .footer-bottom p{font-size:13px;color:var(--text2)}
+  .wa-footer{background:#25D366;color:#fff;padding:9px 18px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:background .2s}
+  .wa-footer:hover{background:#128C7E}
+
+  /* FLOATING WA BUTTON */
+  .wa-float{position:fixed;bottom:28px;right:28px;z-index:999;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px #25D36655;transition:transform .2s,background .2s}
+  .wa-float:hover{transform:scale(1.1);background:#128C7E}
+  .wa-float svg{width:28px;height:28px;fill:#fff}
+  .wa-pulse{position:absolute;width:100%;height:100%;border-radius:50%;background:#25D366;animation:pulse 2s infinite;opacity:.6}
+  @keyframes pulse{0%{transform:scale(1);opacity:.6}70%{transform:scale(1.4);opacity:0}100%{transform:scale(1.4);opacity:0}}
+
+  /* CHATBOT */
+  .chat-float{position:fixed;bottom:28px;right:96px;z-index:998}
+  .chat-btn{width:52px;height:52px;border-radius:50%;background:var(--gold);color:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;transition:transform .2s}
+  .chat-btn:hover{transform:scale(1.08)}
+  .chat-btn svg{width:24px;height:24px;fill:#000}
+  .chat-window{position:absolute;bottom:64px;right:0;width:320px;background:#111;border:1px solid #222;border-radius:16px;overflow:hidden;display:none;flex-direction:column}
+  .chat-window.open{display:flex}
+  .chat-header{background:#1a1200;border-bottom:1px solid #2a1a00;padding:14px 16px;display:flex;align-items:center;gap:10px}
+  .chat-av{width:34px;height:34px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#000}
+  .chat-header-info .name{font-size:14px;font-weight:700}
+  .chat-header-info .status{font-size:11px;color:#68d391}
+  .chat-messages{padding:16px;display:flex;flex-direction:column;gap:10px;max-height:280px;overflow-y:auto}
+  .chat-msg{max-width:82%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.5}
+  .msg-bot{background:#1a1a1a;border:1px solid #222;color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg-user{background:var(--gold);color:#000;align-self:flex-end;border-bottom-right-radius:4px;font-weight:600}
+  .chat-options{padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:8px}
+  .chat-opt{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:6px 12px;border-radius:20px;font-size:12px;cursor:pointer;transition:background .2s}
+  .chat-opt:hover{background:#F5A62318}
+  .chat-input-row{padding:12px 16px;border-top:1px solid #1a1a1a;display:flex;gap:8px}
+  .chat-input-row input{background:#0a0a0a;border:1px solid #222;color:var(--text);padding:9px 12px;border-radius:8px;flex:1;font-size:13px;outline:none;font-family:inherit}
+  .chat-input-row button{background:var(--gold);color:#000;border:none;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px}
+
+  /* SUCCESS MSG */
+  .success-msg{display:none;background:#0F6E5618;border:1px solid #0F6E56;border-radius:8px;color:#5DCAA5;padding:14px;text-align:center;font-size:14px;font-weight:600}
+
+  @media(max-width:768px){
+    .hero{flex-direction:column;gap:40px;min-height:auto;padding:40px 5vw}
+    .hero::before{width:100%;height:50%;top:auto;bottom:0;clip-path:none}
+    .hero-right{width:100%}
+    .form-row{grid-template-columns:1fr}
+    .location-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    nav .nav-links{display:none}
+    .hero-stats{gap:20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">ELITE<span style="color:#fff">FIT</span></span>
+  <ul class="nav-links">
+    <li><a href="#benefits">About</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#trainers">Trainers</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <a href="#trial" class="nav-cta">Free Trial</a>
+</nav>
+
+<!-- 1. HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-badge">&#9733; #1 Gym in the City</div>
+    <h1>Transform Your<br><span>Body in 90</span><br>Days</h1>
+    <p>Join the best gym in Lahore with certified expert trainers and proven, real results. Your journey starts today.</p>
+    <div class="hero-btns">
+      <a href="#trial" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        Book Free Trial
+      </a>
+      <a href="https://wa.me/923001234567" target="_blank" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.106.549 4.083 1.506 5.797L.057 23.882l6.233-1.432A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.528-5.168-1.438l-.371-.22-3.684.845.873-3.578-.241-.387A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">500+</div><div class="lbl">Members</div></div>
+      <div class="hero-stat"><div class="num">12+</div><div class="lbl">Trainers</div></div>
+      <div class="hero-stat"><div class="num">90</div><div class="lbl">Day Results</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="45" width="80" height="10" rx="5" fill="#F5A623"/>
+        <rect x="5" y="40" width="15" height="20" rx="7" fill="#555"/>
+        <rect x="80" y="40" width="15" height="20" rx="7" fill="#555"/>
+        <rect x="42" y="30" width="16" height="40" rx="3" fill="#777"/>
+        <circle cx="35" cy="20" r="10" fill="#888"/>
+        <rect x="30" y="30" width="10" height="25" rx="2" fill="#777"/>
+      </svg>
+      <span style="font-size:14px;color:#555">Add your gym photo here</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. BENEFITS -->
+<section class="benefits-bg" id="benefits">
+  <div class="center">
+    <div class="section-label">Why choose us</div>
+    <h2 class="section-title">Everything you need to succeed</h2>
+    <p class="section-sub">We give you the tools, expertise and environment to hit your fitness goals faster.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <h3>Certified Trainers</h3>
+      <p>All our trainers hold internationally recognised certifications with 5+ years of experience in strength, cardio, and nutrition coaching.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg>
+      </div>
+      <h3>Modern Equipment</h3>
+      <p>Latest machines, free weights, cable stations, and functional training zones. Everything maintained to the highest standard.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+      </div>
+      <h3>Flexible Timings</h3>
+      <p>Open 5 AM to 11 PM, 7 days a week. Morning, afternoon, and evening batches to fit your schedule perfectly.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+      </div>
+      <h3>Affordable Plans</h3>
+      <p>Competitive pricing with no hidden fees. Student discounts, couple packages, and family memberships available.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MEMBERSHIP PLANS -->
+<section id="plans">
+  <div class="center">
+    <div class="section-label">Membership</div>
+    <h2 class="section-title">Choose your plan</h2>
+    <p class="section-sub">Simple, transparent pricing. Cancel anytime.</p>
+  </div>
+  <div class="plans-grid">
+    <div class="plan-card">
+      <div class="plan-name">Basic</div>
+      <div class="plan-price">4,999 <span>/ month</span></div>
+      <p class="plan-desc">Perfect for self-motivated individuals who want full gym access at the best value.</p>
+      <ul class="plan-features">
+        <li class="included">Full gym floor access</li>
+        <li class="included">Standard timing (6AM–10PM)</li>
+        <li class="included">Locker room access</li>
+        <li class="included">Group fitness classes</li>
+        <li style="opacity:.4">Personal trainer sessions</li>
+        <li style="opacity:.4">Diet & nutrition plan</li>
+        <li style="opacity:.4">Body transformation program</li>
+      </ul>
+      <button class="btn-plan-outline" onclick="document.getElementById('trial').scrollIntoView({behavior:'smooth'})">Join Now</button>
+    </div>
+    <div class="plan-card featured">
+      <div class="popular-badge">&#11088; Most Popular</div>
+      <div class="plan-name">Premium</div>
+      <div class="plan-price">8,999 <span>/ month</span></div>
+      <p class="plan-desc">Accelerate your results with dedicated personal training and a fully customised diet plan.</p>
+      <ul class="plan-features">
+        <li class="included">Everything in Basic</li>
+        <li class="included">Personal trainer (8 sessions/mo)</li>
+        <li class="included">Custom diet & nutrition plan</li>
+        <li class="included">Progress tracking & check-ins</li>
+        <li class="included">Priority class booking</li>
+        <li class="included">Supplement guidance</li>
+        <li style="opacity:.4">Full transformation program</li>
+      </ul>
+      <button class="btn-plan" onclick="document.getElementById('trial').scrollIntoView({behavior:'smooth'})">Join Now</button>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">14,999 <span>/ month</span></div>
+      <p class="plan-desc">The complete 90-day body transformation experience with full coach support and accountability.</p>
+      <ul class="plan-features">
+        <li class="included">Everything in Premium</li>
+        <li class="included">Unlimited PT sessions</li>
+        <li class="included">Full 90-day program</li>
+        <li class="included">Weekly body composition scans</li>
+        <li class="included">24/7 coach WhatsApp access</li>
+        <li class="included">Meal prep guidance</li>
+        <li class="included">Before & after photoshoot</li>
+      </ul>
+      <button class="btn-plan-outline" onclick="document.getElementById('trial').scrollIntoView({behavior:'smooth'})">Join Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FREE TRIAL FORM -->
+<section class="trial-bg" id="trial">
+  <div class="center" style="margin-bottom:40px">
+    <div class="section-label">Limited spots available</div>
+    <h2 class="section-title">Claim your FREE trial</h2>
+    <p class="section-sub">No commitment. No credit card. Just show up and experience EliteFit for free.</p>
+  </div>
+  <div class="trial-wrap">
+    <form class="trial-form" id="trialForm" onsubmit="submitForm(event)">
+      <div class="form-row">
+        <input type="text" id="f-name" placeholder="Full Name *" required>
+        <input type="tel" id="f-phone" placeholder="Phone Number *" required>
+      </div>
+      <input type="email" id="f-email" placeholder="Email Address">
+      <select id="f-goal" required>
+        <option value="" disabled selected>Fitness Goal *</option>
+        <option>Weight Loss</option>
+        <option>Muscle Building</option>
+        <option>Body Transformation</option>
+        <option>Improve Fitness & Stamina</option>
+        <option>Stress Relief / Yoga</option>
+        <option>Athletic Performance</option>
+        <option>Post-Injury Rehabilitation</option>
+      </select>
+      <select id="f-time">
+        <option value="" disabled selected>Preferred Time Slot</option>
+        <option>Morning (5AM – 9AM)</option>
+        <option>Afternoon (11AM – 3PM)</option>
+        <option>Evening (5PM – 9PM)</option>
+        <option>Flexible</option>
+      </select>
+      <button type="submit" class="btn-submit">&#9889; Claim My Free Trial Now</button>
+      <div class="form-note">&#128274; Your information is 100% secure. We never share your data.</div>
+    </form>
+    <div class="success-msg" id="successMsg">
+      &#10003; &nbsp;You're booked! We'll WhatsApp you within 30 minutes to confirm your free trial.
+    </div>
+  </div>
+</section>
+
+<!-- 5. SCHEDULE -->
+<section id="schedule">
+  <div class="section-label">Weekly schedule</div>
+  <h2 class="section-title">Class timetable</h2>
+  <p class="section-sub">Find a class that fits your routine. All levels welcome.</p>
+  <div class="schedule-wrap">
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Monday – Wednesday</th>
+          <th>Tuesday – Thursday</th>
+          <th>Friday</th>
+          <th>Saturday – Sunday</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>5:30 AM</td>
+          <td><span class="class-badge badge-cardio">Cardio Blast</span></td>
+          <td><span class="class-badge badge-hiit">HIIT</span></td>
+          <td><span class="class-badge badge-cardio">Cardio Blast</span></td>
+          <td><span class="class-badge badge-strength">Strength</span></td>
+          <td>45 min</td>
+        </tr>
+        <tr>
+          <td>7:00 AM</td>
+          <td><span class="class-badge badge-strength">Strength Training</span></td>
+          <td><span class="class-badge badge-yoga">Yoga Flow</span></td>
+          <td><span class="class-badge badge-strength">Strength Training</span></td>
+          <td><span class="class-badge badge-yoga">Morning Yoga</span></td>
+          <td>60 min</td>
+        </tr>
+        <tr>
+          <td>9:00 AM</td>
+          <td><span class="class-badge badge-yoga">Yoga Flow</span></td>
+          <td><span class="class-badge badge-strength">Strength Training</span></td>
+          <td><span class="class-badge badge-hiit">HIIT Circuit</span></td>
+          <td><span class="class-badge badge-hiit">HIIT</span></td>
+          <td>60 min</td>
+        </tr>
+        <tr>
+          <td>12:00 PM</td>
+          <td><span class="class-badge badge-hiit">Lunchtime HIIT</span></td>
+          <td><span class="class-badge badge-cardio">Cardio</span></td>
+          <td><span class="class-badge badge-yoga">Yoga</span></td>
+          <td><span class="class-badge badge-cardio">Cardio Burn</span></td>
+          <td>45 min</td>
+        </tr>
+        <tr>
+          <td>5:30 PM</td>
+          <td><span class="class-badge badge-strength">Power Lifting</span></td>
+          <td><span class="class-badge badge-hiit">HIIT</span></td>
+          <td><span class="class-badge badge-strength">Strength</span></td>
+          <td><span class="class-badge badge-yoga">Restorative Yoga</span></td>
+          <td>60 min</td>
+        </tr>
+        <tr>
+          <td>7:00 PM</td>
+          <td><span class="class-badge badge-cardio">Cardio Blast</span></td>
+          <td><span class="class-badge badge-strength">Functional Strength</span></td>
+          <td><span class="class-badge badge-hiit">Friday HIIT</span></td>
+          <td><span class="class-badge badge-strength">Weekend Warrior</span></td>
+          <td>60 min</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. TRAINERS -->
+<section class="trainers-bg" id="trainers">
+  <div class="center">
+    <div class="section-label">Our team</div>
+    <h2 class="section-title">Meet your trainers</h2>
+    <p class="section-sub">Certified, passionate, and dedicated to your transformation.</p>
+  </div>
+  <div class="trainers-grid">
+    <div class="trainer-card">
+      <div class="trainer-img"><div class="trainer-avatar">AK</div></div>
+      <div class="trainer-info">
+        <div class="trainer-name">Ahmed Khan</div>
+        <div class="trainer-role">Head Strength Coach</div>
+        <div class="trainer-bio">Certified NSCA strength & conditioning specialist with 8 years of experience. Helped 200+ clients achieve body transformation goals.</div>
+        <div class="trainer-exp">
+          <div class="exp-stat"><div class="en">8</div><div class="el">Years exp.</div></div>
+          <div class="exp-stat"><div class="en">200+</div><div class="el">Clients</div></div>
+          <div class="exp-stat"><div class="en">NSCA</div><div class="el">Certified</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-img"><div class="trainer-avatar">SF</div></div>
+      <div class="trainer-info">
+        <div class="trainer-name">Sara Farooq</div>
+        <div class="trainer-role">Yoga & Wellness Coach</div>
+        <div class="trainer-bio">500-hour RYT certified yoga instructor. Specialises in therapeutic yoga, stress management, and holistic wellness coaching.</div>
+        <div class="trainer-exp">
+          <div class="exp-stat"><div class="en">6</div><div class="el">Years exp.</div></div>
+          <div class="exp-stat"><div class="en">150+</div><div class="el">Students</div></div>
+          <div class="exp-stat"><div class="en">RYT</div><div class="el">500 hr</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-img"><div class="trainer-avatar">UR</div></div>
+      <div class="trainer-info">
+        <div class="trainer-name">Usman Raza</div>
+        <div class="trainer-role">HIIT & Cardio Specialist</div>
+        <div class="trainer-bio">Former national-level athlete turned certified PT. Expert in high-intensity functional training and athletic performance coaching.</div>
+        <div class="trainer-exp">
+          <div class="exp-stat"><div class="en">5</div><div class="el">Years exp.</div></div>
+          <div class="exp-stat"><div class="en">180+</div><div class="el">Clients</div></div>
+          <div class="exp-stat"><div class="en">ACE</div><div class="el">Certified</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-img"><div class="trainer-avatar">NB</div></div>
+      <div class="trainer-info">
+        <div class="trainer-name">Nadia Baig</div>
+        <div class="trainer-role">Nutrition & Diet Coach</div>
+        <div class="trainer-bio">Registered dietitian and certified sports nutritionist. Creates personalised meal plans that complement your training for maximum results.</div>
+        <div class="trainer-exp">
+          <div class="exp-stat"><div class="en">7</div><div class="el">Years exp.</div></div>
+          <div class="exp-stat"><div class="en">300+</div><div class="el">Clients</div></div>
+          <div class="exp-stat"><div class="en">RD</div><div class="el">Certified</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. RESULTS -->
+<section id="results">
+  <div class="center">
+    <div class="section-label">Proven results</div>
+    <h2 class="section-title">Real transformations, real numbers</h2>
+    <p class="section-sub">Our members speak through their results. Here's what 90 days at EliteFit looks like.</p>
+  </div>
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="result-num">500<span class="result-unit">+</span></div>
+      <div class="result-label">Transformations completed</div>
+    </div>
+    <div class="result-card">
+      <div class="result-num">18<span class="result-unit">kg</span></div>
+      <div class="result-label">Avg. weight lost in 90 days</div>
+    </div>
+    <div class="result-card">
+      <div class="result-num">95<span class="result-unit">%</span></div>
+      <div class="result-label">Member satisfaction rate</div>
+    </div>
+    <div class="result-card">
+      <div class="result-num">90<span class="result-unit">d</span></div>
+      <div class="result-label">Guaranteed results timeline</div>
+    </div>
+  </div>
+  <div class="transform-boxes">
+    <div class="transform-box">
+      <div class="name">Bilal Ahmed, 28</div>
+      <div class="detail">Goal: Weight Loss</div>
+      <div class="result">&#8595; 22kg in 90 days — from 98kg to 76kg</div>
+    </div>
+    <div class="transform-box">
+      <div class="name">Ayesha Malik, 24</div>
+      <div class="detail">Goal: Body Toning</div>
+      <div class="result">&#8593; 8kg lean muscle — confidence transformed</div>
+    </div>
+    <div class="transform-box">
+      <div class="name">Hassan Siddiqui, 35</div>
+      <div class="detail">Goal: Strength</div>
+      <div class="result">Bench press 60kg &#8594; 110kg in 4 months</div>
+    </div>
+    <div class="transform-box">
+      <div class="name">Zara Khan, 30</div>
+      <div class="detail">Goal: Post-natal fitness</div>
+      <div class="result">Lost 15kg, regained energy & strength</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. TESTIMONIALS -->
+<section class="testimonials-bg" id="testimonials">
+  <div class="center">
+    <div class="section-label">What members say</div>
+    <h2 class="section-title">Don't just take our word for it</h2>
+    <p class="section-sub">Join hundreds of members who transformed their lives at EliteFit.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testi-text">"I tried 3 other gyms in Lahore before EliteFit. Nothing compares. The trainers are genuinely invested in your progress. Lost 18kg in just 3 months!"</p>
+      <div class="testi-author">
+        <div class="testi-av">BA</div>
+        <div><div class="testi-name">Bilal Ahmed</div><div class="testi-role">Member since 2023 · Weight Loss</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testi-text">"Ahmed Khan changed my life. As a woman, I was nervous to start weight training, but the environment here is so welcoming and professional. Best investment I've made."</p>
+      <div class="testi-author">
+        <div class="testi-av">AM</div>
+        <div><div class="testi-name">Ayesha Malik</div><div class="testi-role">Member since 2022 · Strength Training</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testi-text">"The nutrition plan from Nadia combined with HIIT classes with Usman was the game-changer. I went from barely running 1km to completing a 10km run in 2 months."</p>
+      <div class="testi-author">
+        <div class="testi-av">HS</div>
+        <div><div class="testi-name">Hassan Siddiqui</div><div class="testi-role">Member since 2023 · Athletic Training</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testi-text">"Sara's yoga classes are absolutely transformative. I manage my stress, sleep better, and feel 10 years younger. The flexible timings make it so easy to stay consistent."</p>
+      <div class="testi-author">
+        <div class="testi-av">ZK</div>
+        <div><div class="testi-name">Zara Khan</div><div class="testi-role">Member since 2022 · Yoga & Wellness</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testi-text">"Best gym in Lahore, period. Modern equipment, always clean, trainers who actually know what they're talking about. The 90-day program delivered exactly what it promised."</p>
+      <div class="testi-author">
+        <div class="testi-av">MR</div>
+        <div><div class="testi-name">Muhammad Rauf</div><div class="testi-role">Member since 2024 · Pro Transformation</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. LOCATION -->
+<section id="location">
+  <div class="section-label">Find us</div>
+  <h2 class="section-title">Visit EliteFit</h2>
+  <p class="section-sub" style="margin-bottom:40px">Conveniently located in the heart of the city with easy parking.</p>
+  <div class="location-grid">
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3402.0!2d74.3587!3d31.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDMxJzEzLjQiTiA3NMKwMjEnMzEuMyJF!5e0!3m2!1sen!2s!4v1234567890" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="location-info">
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">123 Main Boulevard, DHA Phase 5<br>Lahore, Punjab 54000</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+92 300 123 4567</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">info@elitefitgym.pk</div>
+        </div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid #222;border-radius:12px;padding:20px">
+        <div class="contact-label" style="margin-bottom:12px">Opening hours</div>
+        <table class="hours-table">
+          <tr><td>Monday – Friday</td><td>5:00 AM – 11:00 PM</td></tr>
+          <tr><td>Saturday</td><td>6:00 AM – 10:00 PM</td></tr>
+          <tr><td>Sunday</td><td>7:00 AM – 8:00 PM</td></tr>
+          <tr><td>Public Holidays</td><td>8:00 AM – 6:00 PM</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. FINAL CTA -->
+<section class="cta-section" id="cta">
+  <div class="section-label" style="color:var(--gold)">Start today</div>
+  <h2>Ready to start your<br><span style="color:var(--gold)">fitness journey?</span></h2>
+  <p>Your first session is completely FREE. No strings attached. Just pure results.</p>
+  <div class="cta-btns">
+    <a href="#trial" class="btn-primary" style="font-size:17px;padding:16px 32px">&#9889; Book Your Free Trial Now</a>
+    <a href="https://wa.me/923001234567" target="_blank" class="btn-outline" style="font-size:17px;padding:16px 32px;border-color:#25D366;color:#25D366">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.106.549 4.083 1.506 5.797L.057 23.882l6.233-1.432A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.528-5.168-1.438l-.371-.22-3.684.845.873-3.578-.241-.387A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Chat on WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- 11. FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">ELITE<span style="color:#fff">FIT</span></span>
+      <p style="margin-top:12px">Lahore's premier fitness destination. Transforming bodies and changing lives since 2018. Join 500+ members on their journey.</p>
+      <div class="social-links">
+        <a class="social-btn" href="#" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a class="social-btn" href="#" title="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="none" stroke="#888" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+        <a class="social-btn" href="https://wa.me/923001234567" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.106.549 4.083 1.506 5.797L.057 23.882l6.233-1.432A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.528-5.168-1.438l-.371-.22-3.684.845.873-3.578-.241-.387A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        </a>
+        <a class="social-btn" href="#" title="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0A0A0A"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#benefits">About Us</a></li>
+        <li><a href="#plans">Membership Plans</a></li>
+        <li><a href="#schedule">Class Schedule</a></li>
+        <li><a href="#trainers">Our Trainers</a></li>
+        <li><a href="#results">Transformations</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Personal Training</a></li>
+        <li><a href="#">Group Classes</a></li>
+        <li><a href="#">Yoga & Pilates</a></li>
+        <li><a href="#">Nutrition Coaching</a></li>
+        <li><a href="#">90-Day Program</a></li>
+        <li><a href="#">Corporate Wellness</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+923001234567">+92 300 123 4567</a></li>
+        <li><a href="mailto:info@elitefitgym.pk">info@elitefitgym.pk</a></li>
+        <li><a href="#">123 Main Blvd, DHA Phase 5</a></li>
+        <li><a href="#">Lahore, Punjab</a></li>
+      </ul>
+      <div style="margin-top:20px">
+        <a href="https://wa.me/923001234567" class="wa-footer" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.106.549 4.083 1.506 5.797L.057 23.882l6.233-1.432A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.528-5.168-1.438l-.371-.22-3.684.845.873-3.578-.241-.387A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 EliteFit Gym. All rights reserved. Built with passion in Lahore.</p>
+    <p style="color:#555;font-size:12px">Privacy Policy &nbsp;|&nbsp; Terms of Service</p>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/923001234567" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <div class="wa-pulse"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.106.549 4.083 1.506 5.797L.057 23.882l6.233-1.432A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.659-.528-5.168-1.438l-.371-.22-3.684.845.873-3.578-.241-.387A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<!-- CHATBOT -->
+<div class="chat-float">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-av">EF</div>
+      <div class="chat-header-info">
+        <div class="name">EliteFit Bot</div>
+        <div class="status">&#9679; Online — reply in seconds</div>
+      </div>
+      <button onclick="toggleChat()" style="margin-left:auto;background:none;border:none;color:#888;cursor:pointer;font-size:18px">&#10005;</button>
+    </div>
+    <div class="chat-messages" id="chatMsgs">
+      <div class="chat-msg msg-bot">Hi! Welcome to EliteFit. I'm here to help you start your fitness journey. What's your main goal?</div>
+    </div>
+    <div class="chat-options" id="chatOpts">
+      <button class="chat-opt" onclick="chatStep('lose_weight')">Lose Weight</button>
+      <button class="chat-opt" onclick="chatStep('build_muscle')">Build Muscle</button>
+      <button class="chat-opt" onclick="chatStep('fitness')">Get Fit</button>
+      <button class="chat-opt" onclick="chatStep('yoga')">Yoga / Stress</button>
+    </div>
+  </div>
+  <button class="chat-btn" onclick="toggleChat()" title="Chat with us">
+    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+  </button>
+</div>
+
+<script>
+function submitForm(e){
+  e.preventDefault();
+  const name=document.getElementById('f-name').value;
+  const phone=document.getElementById('f-phone').value;
+  const goal=document.getElementById('f-goal').value;
+  if(!name||!phone||!goal){return;}
+  document.getElementById('trialForm').style.display='none';
+  document.getElementById('successMsg').style.display='block';
+  const waMsg=`Hi EliteFit! I just booked my free trial.%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AGoal: ${encodeURIComponent(goal)}`;
+  setTimeout(()=>{window.open(`https://wa.me/923001234567?text=${waMsg}`,'_blank');},1000);
+}
+
+function toggleChat(){
+  const w=document.getElementById('chatWindow');
+  w.classList.toggle('open');
+}
+
+let chatState='start';
+const chatResponses={
+  lose_weight:{msg:"Great choice! Losing weight is our specialty — 500+ members have done it. What's your monthly budget for gym?",opts:[['budget_low','Under 5,000 PKR'],['budget_mid','5,000–10,000 PKR'],['budget_high','10,000+ PKR']]},
+  build_muscle:{msg:"Perfect! Our strength trainers are the best in Lahore. What's your monthly budget?",opts:[['budget_low','Under 5,000 PKR'],['budget_mid','5,000–10,000 PKR'],['budget_high','10,000+ PKR']]},
+  fitness:{msg:"Love it! General fitness & stamina improvement is our bread and butter. What's your budget?",opts:[['budget_low','Under 5,000 PKR'],['budget_mid','5,000–10,000 PKR'],['budget_high','10,000+ PKR']]},
+  yoga:{msg:"Our yoga classes with Sara are amazing for stress and flexibility. Budget per month?",opts:[['budget_low','Under 5,000 PKR'],['budget_mid','5,000–10,000 PKR'],['budget_high','10,000+ PKR']]},
+  budget_low:{msg:"Our Basic plan at 4,999/mo is perfect for you — full gym access, all group classes included. Want to book a FREE trial first?",opts:[['trial_yes','Yes, book free trial!'],['trial_no','Tell me more']]},
+  budget_mid:{msg:"Our Premium plan at 8,999/mo gives you personal training + diet plan. That's where most members see the fastest results. Want a FREE trial?",opts:[['trial_yes','Yes, book free trial!'],['trial_no','Tell me more']]},
+  budget_high:{msg:"Our Pro Transformation Program is exactly for you — unlimited PT, full 90-day program, 24/7 coach access. Want a FREE trial to experience it?",opts:[['trial_yes','Yes, book free trial!'],['trial_no','Tell me more']]},
+  trial_yes:{msg:"Awesome! Please share your name and WhatsApp number so we can confirm your slot.",opts:[],input:true},
+  trial_no:{msg:"No problem! You can visit us at 123 Main Blvd, DHA Phase 5, Lahore — or call us at +92 300 123 4567. We'd love to show you around!",opts:[['restart','Start over'],['trial_yes','Book free trial']]}
+};
+
+function chatStep(key){
+  const data=chatResponses[key];
+  if(!data) return;
+  const msgs=document.getElementById('chatMsgs');
+  const opts=document.getElementById('chatOpts');
+  const userLabels={lose_weight:'Lose Weight',build_muscle:'Build Muscle',fitness:'Get Fit',yoga:'Yoga / Stress',budget_low:'Under 5,000 PKR',budget_mid:'5,000–10,000 PKR',budget_high:'10,000+ PKR',trial_yes:'Yes, book free trial!',trial_no:'Tell me more',restart:'Start over'};
+  const userDiv=document.createElement('div');
+  userDiv.className='chat-msg msg-user';
+  userDiv.textContent=userLabels[key]||key;
+  msgs.appendChild(userDiv);
+  setTimeout(()=>{
+    const botDiv=document.createElement('div');
+    botDiv.className='chat-msg msg-bot';
+    botDiv.textContent=data.msg;
+    msgs.appendChild(botDiv);
+    opts.innerHTML='';
+    if(key==='restart'){chatStep=chatStep;opts.innerHTML='<button class="chat-opt" onclick="chatStep(\'lose_weight\')">Lose Weight</button><button class="chat-opt" onclick="chatStep(\'build_muscle\')">Build Muscle</button><button class="chat-opt" onclick="chatStep(\'fitness\')">Get Fit</button><button class="chat-opt" onclick="chatStep(\'yoga\')">Yoga / Stress</button>';return;}
+    if(data.input){
+      const row=document.createElement('div');
+      row.style.cssText='padding:0 16px 12px;display:flex;flex-direction:column;gap:8px';
+      row.innerHTML='<input id="chat-name-input" placeholder="Your name" style="background:#0a0a0a;border:1px solid #222;color:#fff;padding:9px 12px;border-radius:8px;font-size:13px;outline:none;font-family:inherit"><input id="chat-phone-input" placeholder="WhatsApp number" style="background:#0a0a0a;border:1px solid #222;color:#fff;padding:9px 12px;border-radius:8px;font-size:13px;outline:none;font-family:inherit"><button onclick="submitChatLead()" style="background:#F5A623;color:#000;border:none;padding:10px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px">Send & Book My Trial</button>';
+      opts.appendChild(row);
+    } else {
+      data.opts.forEach(([k,label])=>{
+        const btn=document.createElement('button');
+        btn.className='chat-opt';
+        btn.textContent=label;
+        btn.onclick=()=>chatStep(k);
+        opts.appendChild(btn);
+      });
+    }
+    msgs.scrollTop=msgs.scrollHeight;
+  },500);
+}
+
+function submitChatLead(){
+  const name=document.getElementById('chat-name-input')?.value||'';
+  const phone=document.getElementById('chat-phone-input')?.value||'';
+  if(!name||!phone){alert('Please enter your name and number.');return;}
+  const msgs=document.getElementById('chatMsgs');
+  const opts=document.getElementById('chatOpts');
+  const conf=document.createElement('div');
+  conf.className='chat-msg msg-bot';
+  conf.textContent=`Thank you ${name}! We'll WhatsApp you at ${phone} within 30 minutes to confirm your free trial. See you at the gym!`;
+  msgs.appendChild(conf);
+  opts.innerHTML='';
+  msgs.scrollTop=msgs.scrollHeight;
+  const waMsg=`Hi EliteFit! I booked via chatbot.%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}`;
+  setTimeout(()=>{window.open(`https://wa.me/923001234567?text=${waMsg}`,'_blank');},800);
+}
+</script>
+</body>
+</html>
